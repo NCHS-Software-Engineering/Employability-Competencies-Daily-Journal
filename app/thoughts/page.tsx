@@ -1,11 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-
-type Thought = {
-    id: number;
-    text: string;
-    time: string;
-}
+import { Thought } from "@/lib/types";
 
 // A page.tsx is a component as well. Its folder name (thoughts) becomes its URL (/thoughts)
 export default function ThoughtsPage() {
