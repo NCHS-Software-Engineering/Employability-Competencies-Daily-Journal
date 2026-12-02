@@ -2,11 +2,13 @@
 import { useState, useEffect } from "react";
 import {Competency, Thought} from "@/lib/types";
 
-export default function DailyThought() {
-    
+type DailyThoughtProps = {
+    competencies: Competency[];
+};
+
+export default function DailyThought({competencies}: DailyThoughtProps) {
     const [input, setInput] = useState("");
     const [thoughts, setThoughts] = useState<Thought[]>([]);
-    const [competencies, setCompetencies] = useState<Competency[]>([]);
     const [selected, setSelected] = useState<number[]>([]);
 
     // Load saved thoughts once, when the component first appears in the browser
@@ -16,16 +18,6 @@ export default function DailyThought() {
             setThoughts(JSON.parse(saved));
         }
     }, []) // Dependency array, runs once when the page loads
-
-    useEffect(() => {
-        async function fetchCompetencies() {
-            const res = await fetch("/api/competencies");
-            if (!res.ok) return;
-            const data: Competency[] = await res.json();
-            setCompetencies(data);
-        }
-        fetchCompetencies();
-    }, []);
 
     const toggleCompetency = (id: number) => {
         setSelected((prev) => 
