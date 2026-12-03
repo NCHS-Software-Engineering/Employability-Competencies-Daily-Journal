@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AuthButton from "./AuthButton";
 
 export default function NavBar() {
     return (
@@ -12,6 +13,7 @@ export default function NavBar() {
                 <Link href="/thoughts" className="hover:underline hover:text-gray-200 transition-colors">
                     All Thoughts
                 </Link>
+                <AuthButton />
             </div>
         </nav>
     );
