@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import {Competency, Thought} from "@/lib/types";
+import { saveThought } from "@/app/actions";
 
 type DailyThoughtProps = {
     competencies: Competency[];
@@ -10,6 +11,7 @@ export default function DailyThought({competencies}: DailyThoughtProps) {
     const [input, setInput] = useState("");
     const [thoughts, setThoughts] = useState<Thought[]>([]);
     const [selected, setSelected] = useState<number[]>([]);
+    const [saving, setSaving] = useState(false);
 
     // Load saved thoughts once, when the component first appears in the browser
     useEffect(() => {
@@ -25,8 +27,17 @@ export default function DailyThought({competencies}: DailyThoughtProps) {
         );
     };
 
-    const handleSave = () => {
+    const handleSave = async () => {
         if (input.trim() === "") return;
+
+        setSaving(true);
+        const result = await saveThought(input, selected);
+        setSaving(false);
+        if (result.error)
+        {
+            alert(result.error);
+            return;
+        }
 
         const timestamp = new Date().toLocaleString("en-us", {
             month: "short",
@@ -75,9 +86,10 @@ export default function DailyThought({competencies}: DailyThoughtProps) {
             </div>
             <button
                 onClick={handleSave}
+                disabled={saving}
                 className="mt-3 bg-white text-brand px-4 py-2 rounded-md font-semibold hover:bg-black transition-colors cursor-pointer"
             >
-                Save Thought
+                {saving ? "Saving..." : "Save Thought"}
             </button>
 
             <div className="mt-5 space-y-3 text-left">
