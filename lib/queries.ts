@@ -8,3 +8,34 @@ export async function getCompetencies() {
     );
     return rows;
 }
+
+export async function getThoughts(email) {
+    const [rows] = await db.execute<RowDataPacket[]>(
+        `
+            SELECT
+                e.id,
+                e.text,
+                e.createdAt,
+                JSON_ARRAYAGG(ec.competencyID) AS competencies
+            FROM 
+                Entry e,
+                EntryCompetency ec
+            WHERE e.user = ?
+            ORDER BY e.id DESC    
+        `,
+        [email]
+    );
+
+    return rows.map((row) => ({
+        id: row.id,
+        text: row.text,
+        time: new Date(row.createdAt).toLocaleString("en-us", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit"
+        }),
+        competencies: row.competencies.filter((id: number | null) => id !== null)
+    }));
+}

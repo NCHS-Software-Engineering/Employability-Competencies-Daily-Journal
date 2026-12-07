@@ -1,25 +1,18 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, ReactNode } from "react";
 import {Competency, Thought} from "@/lib/types";
 import { saveThought } from "@/app/actions";
 
 type DailyThoughtProps = {
     competencies: Competency[];
+    children: ReactNode;
 };
 
-export default function DailyThought({competencies}: DailyThoughtProps) {
+export default function DailyThought({competencies, children}: DailyThoughtProps) {
     const [input, setInput] = useState("");
-    const [thoughts, setThoughts] = useState<Thought[]>([]);
     const [selected, setSelected] = useState<number[]>([]);
     const [saving, setSaving] = useState(false);
 
-    // Load saved thoughts once, when the component first appears in the browser
-    useEffect(() => {
-        const saved = localStorage.getItem("dailyThoughts");
-        if (saved) {
-            setThoughts(JSON.parse(saved));
-        }
-    }, []) // Dependency array, runs once when the page loads
 
     const toggleCompetency = (id: number) => {
         setSelected((prev) => 
@@ -39,19 +32,8 @@ export default function DailyThought({competencies}: DailyThoughtProps) {
             return;
         }
 
-        const timestamp = new Date().toLocaleString("en-us", {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-            hour: "numeric",
-            minute: "2-digit"
-        });
-
-        const newThought = {id: Date.now(), text: input, time: timestamp, competencies: selected}
-        const updated = [newThought, ...thoughts];
-        setThoughts(updated); // Store the new thought in front of the previous thoughts
-        localStorage.setItem("dailyThoughts", JSON.stringify(updated));
         setInput("");
+        setSelected([]);
     }
 
     return (
