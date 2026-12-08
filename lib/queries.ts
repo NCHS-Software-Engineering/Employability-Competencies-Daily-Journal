@@ -1,6 +1,6 @@
 import db from "./db";
 import type { RowDataPacket } from "mysql2";
-import type { Competency } from "./types";
+import type { Competency, Thought } from "./types";
 
 export async function getCompetencies() {
     const [rows] = await db.execute<(Competency & RowDataPacket)[]>(
@@ -9,7 +9,7 @@ export async function getCompetencies() {
     return rows;
 }
 
-export async function getThoughts(email) {
+export async function getThoughts(email: string): Promise<Thought[]> {
     const [rows] = await db.execute<RowDataPacket[]>(
         `
             SELECT
@@ -18,9 +18,10 @@ export async function getThoughts(email) {
                 e.createdAt,
                 JSON_ARRAYAGG(ec.competencyID) AS competencies
             FROM 
-                Entry e,
-                EntryCompetency ec
+                Entry e
+                LEFT JOIN EntryCompetency ec ON e.id = ec.entryID
             WHERE e.user = ?
+            GROUP BY e.id
             ORDER BY e.id DESC    
         `,
         [email]

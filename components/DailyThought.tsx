@@ -1,6 +1,6 @@
 "use client";
-import { useState, useEffect, ReactNode } from "react";
-import {Competency, Thought} from "@/lib/types";
+import { useState, ReactNode } from "react";
+import {Competency} from "@/lib/types";
 import { saveThought } from "@/app/actions";
 
 type DailyThoughtProps = {
@@ -75,28 +75,7 @@ export default function DailyThought({competencies, children}: DailyThoughtProps
             </button>
 
             <div className="mt-5 space-y-3 text-left">
-                {
-                    thoughts.length === 0 ? (
-                        <p className="italic text-center">No thoughts here...</p>
-                    ) : (
-                        thoughts.slice(0, 5).map((thought) => (
-                            <div key={thought.id} className="bg-white/20 p-3 rounded-lg shadow-sm">
-                                <p className="text-lg">{thought.text}</p>
-                                <p className="text-sm opacity-80 mt-1">{thought.time}</p>
-                                {thought.competencies.length > 0 && (
-                                    <p className="text-sm mt-1">
-                                        <strong>Competencies:</strong>{" "}
-                                        {thought.competencies
-                                        .map((id) => 
-                                            competencies.find((c) => c.id === id)?.skill ?? `#${id}`).join(", ")
-
-                                        }
-                                    </p>
-                                )}
-                            </div>
-                        ))
-                    )
-                }
+                    {children}
             </div>
         </div>
     );

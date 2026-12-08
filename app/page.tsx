@@ -1,4 +1,3 @@
-import Image from "next/image";
 import DailyThought from "@/components/DailyThought";
 import ThoughtList from "@/components/ThoughtList";
 import { auth } from "@/lib/auth";
